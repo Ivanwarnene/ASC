@@ -169,3 +169,37 @@ All materials are shared for learning reference.
 Please respect copyright of original works.
 Open an issue if you find invalid content.
 ⭐ Thanks for your support.
+
+
+## Email
+
+ASC sends email via SMTP or Amazon SES.
+
+### Configure SMTP
+```yaml
+repo:
+  mail:
+    provider: smtp
+    host: smtp.gmail.com
+    port: 587
+    username: noreply@example.com
+    password: ${SMTP_PASSWORD}
+    tls: true
+    from: "ASC <noreply@example.com>"
+```
+
+### Send email
+```java
+@Autowired private MailService mail;
+
+mail.send(Email.builder()
+    .to("user@example.com")
+    .subject("Welcome to ASC!")
+    .template("welcome")
+    .model(Map.of("name", "John", "link", verifyUrl))
+    .build());
+```
+
+### Templates
+Thymeleaf templates in `src/main/resources/templates/email/`.
+Built-in templates: `welcome`, `reset-password`, `invite`, `weekly-digest`.
